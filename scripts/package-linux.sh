@@ -133,8 +133,8 @@ run_jpackage() {
     --linux-package-name "bm-pdv" \
     --app-version "$APP_VERSION" \
     --description "Sistema de ponto de venda" \
-    --vendor "Brian Monteiro" \
-    --copyright "Brian Monteiro" \
+    --vendor "Brayan Monteiro" \
+    --copyright "Brayan Monteiro" \
     --runtime-image "$RUNTIME" \
     --input "$INPUT" \
     --main-jar "$MAIN_JAR" \
