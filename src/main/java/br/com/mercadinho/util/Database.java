@@ -7,6 +7,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -19,9 +20,10 @@ import java.util.Set;
 
 public final class Database {
 
-    private static final Path DEFAULT_DB_DIR = Path.of("data");
-    private static final Path DEFAULT_DB_FILE = DEFAULT_DB_DIR.resolve("loja.db");
-    private static final Path LEGACY_DB_FILE = DEFAULT_DB_DIR.resolve("mercadinho.db");
+    private static final Path APP_DATA_DIR = Path.of(System.getProperty("user.home"), ".bm-pdv");
+    private static final Path DEFAULT_DB_FILE = APP_DATA_DIR.resolve("loja.db");
+    private static final Path LEGACY_PROJECT_DB = Path.of("data", "loja.db");
+    private static final Path LEGACY_MERCADINHO_DB = Path.of("data", "mercadinho.db");
 
     private static Path dbFile = DEFAULT_DB_FILE;
     private static String jdbcUrl = "jdbc:sqlite:" + dbFile;
@@ -42,6 +44,10 @@ public final class Database {
         configure(DEFAULT_DB_FILE);
     }
 
+    public static Path defaultDatabaseFile() {
+        return DEFAULT_DB_FILE;
+    }
+
     public static synchronized void initialize() {
         try {
             Path dir = dbFile.getParent() == null ? Path.of(".") : dbFile.getParent();
@@ -60,10 +66,16 @@ public final class Database {
     }
 
     private static void migrateLegacyDatabaseIfNeeded() throws IOException {
-        if (Files.exists(DEFAULT_DB_FILE) || !Files.exists(LEGACY_DB_FILE)) {
+        if (Files.exists(DEFAULT_DB_FILE)) {
             return;
         }
-        Files.move(LEGACY_DB_FILE, DEFAULT_DB_FILE);
+        if (Files.exists(LEGACY_PROJECT_DB)) {
+            Files.move(LEGACY_PROJECT_DB, DEFAULT_DB_FILE, StandardCopyOption.REPLACE_EXISTING);
+            return;
+        }
+        if (Files.exists(LEGACY_MERCADINHO_DB)) {
+            Files.move(LEGACY_MERCADINHO_DB, DEFAULT_DB_FILE, StandardCopyOption.REPLACE_EXISTING);
+        }
     }
 
     public static synchronized Connection getConnection() {

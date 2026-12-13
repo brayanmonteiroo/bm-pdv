@@ -1,10 +1,10 @@
 # BM PDV
 
-Sistema de **PDV** desktop em **JavaFX** + **SQLite** (BM = Brayan Monteiro).
+Sistema de **PDV** desktop em **JavaFX** + **SQLite** (BM = Brian Monteiro).
 
-## Requisitos
+## Requisitos (desenvolvimento)
 
-- JDK 21+ (com `javac`)
+- JDK 21+ com `javac`, `jlink` e `jpackage`
 - Maven 3.9+
 
 ```bash
@@ -12,7 +12,7 @@ export JAVA_HOME="$HOME/.local/opt/temurin-25"
 export PATH="$JAVA_HOME/bin:$HOME/.local/bin:$PATH"
 ```
 
-## Como rodar
+## Como rodar (dev)
 
 ```bash
 mvn javafx:run
@@ -24,23 +24,19 @@ Usuário inicial:
 |---------|----------|----------------|
 | admin   | admin123 | Administrador  |
 
-Banco: `data/loja.db` (cria sozinho; migra `mercadinho.db` se existir).
+Banco: `~/.bm-pdv/loja.db` (cria sozinho; migra `./data/loja.db` ou `mercadinho.db` se existirem).
 
 ## Ícones / logo
 
-- SVG: `src/main/resources/icons/bm-pdv-logo.svg` e `bm-pdv-mark.svg`
-- PNG (janela/login): `bm-pdv-16.png` … `bm-pdv-256.png`
-- A janela usa esses PNGs via `AppIcons`; a tela de login mostra o logo.
+- SVG: `src/main/resources/icons/bm-pdv-logo.svg`, `bm-pdv-mark.svg`
+- PNG / ICO: `bm-pdv-*.png`, `bm-pdv.ico`
 
 ## Funcionalidades
 
 - Login com mostrar/ocultar senha
 - Perfis: Administrador e Operador
-- Produtos com categoria, unidade, estoque mínimo e alerta na home
-- Clientes (opcional na venda)
-- PDV: busca por nome/SKU, atalhos F2/F12, pagamento (Dinheiro/PIX/Cartão) e troco
-- Caixa: filtro por período, totais, por operador, top produtos, cancelamento com devolução de estoque, export CSV
-- Valores em Real (R$)
+- Produtos, clientes, venda (PDV) e caixa
+- Runtime embutido nos instaladores (usuário final **não** precisa de JDK)
 
 ## Testes
 
@@ -48,76 +44,76 @@ Banco: `data/loja.db` (cria sozinho; migra `mercadinho.db` se existir).
 mvn test
 ```
 
-## Empacotar com `jpackage` (por sistema operacional)
+## Empacotar instaladores (DEB / RPM / EXE)
 
-O código roda em Linux e Windows. O **instalador** precisa ser gerado **no SO de destino** (nativos do JavaFX/JRE).
+Sem `app-image`. Só instaladores:
 
-Alvos deste projeto:
+| Pacote | Onde gerar | Ferramentas extras |
+|--------|------------|--------------------|
+| `.rpm` | Fedora     | `rpm-build`        |
+| `.deb` | Debian/Ubuntu | `dpkg-dev`      |
+| `.exe` | Windows    | [WiX Toolset](https://wixtoolset.org/) |
 
-| Sistema | Pacote |
-|---------|--------|
-| Linux   | `.deb` e `.rpm` |
-| Windows | `.exe` |
-| macOS   | fora do escopo |
+Cada pacote embute JRE + JavaFX. Gere **no SO de destino**.
 
-### Ideia geral
-
-1. Gerar um JAR com dependências (ou runtime com `jlink`)
-2. Rodar `jpackage` com ícone e nome do app
-3. Build no Linux para DEB/RPM; build no Windows para EXE
-
-### Exemplo Linux — DEB
+### Fedora → RPM
 
 ```bash
-mvn -DskipTests package
+export JAVA_HOME="$HOME/.local/opt/temurin-25"
+export PATH="$JAVA_HOME/bin:$PATH"
 
-jpackage \
-  --name "BM PDV" \
-  --app-version 1.0.0 \
-  --input target \
-  --main-jar bm-pdv-1.0.0-SNAPSHOT.jar \
-  --main-class br.com.mercadinho.Main \
-  --icon src/main/resources/icons/bm-pdv-256.png \
-  --dest dist \
-  --type deb \
-  --java-options "--enable-native-access=ALL-UNNAMED"
+# Opção A: rpm-build no host
+sudo dnf install -y rpm-build
+./scripts/package-linux.sh rpm
+
+# Opção B: sem rpm-build local — o script usa Docker (imagem fedora)
+# (precisa ter docker instalado e rodando)
+./scripts/package-linux.sh rpm
 ```
 
-### Exemplo Linux — RPM
+Instalar e abrir:
 
-O mesmo comando, trocando `--type deb` por `--type rpm` (em distro que suporte gerar RPM, ex. Fedora).
+```bash
+sudo dnf install -y ./dist/bm-pdv-*.rpm
+bm-pdv
+# ou pelo menu de aplicativos: bm-pdv
+```
 
-### Exemplo Windows — EXE
+### Debian/Ubuntu → DEB
 
-No Windows, com JDK + Maven:
+```bash
+sudo apt update
+sudo apt install -y openjdk-21-jdk maven dpkg-dev
+# (ou Temurin 21+/25 com jpackage no JAVA_HOME)
+./scripts/package-linux.sh deb
+sudo apt install -y ./dist/bm-pdv_*.deb
+bm-pdv
+```
+
+### Windows → EXE
+
+1. Instale JDK Temurin 21+ (com `jpackage`)
+2. Instale Maven
+3. Instale [WiX Toolset](https://wixtoolset.org/) e deixe no `PATH`
+4. No Prompt/PowerShell, na pasta do projeto:
 
 ```bat
-mvn -DskipTests package
-
-jpackage ^
-  --name "BM PDV" ^
-  --app-version 1.0.0 ^
-  --input target ^
-  --main-jar bm-pdv-1.0.0-SNAPSHOT.jar ^
-  --main-class br.com.mercadinho.Main ^
-  --icon src\main\resources\icons\bm-pdv-256.png ^
-  --dest dist ^
-  --type exe ^
-  --java-options "--enable-native-access=ALL-UNNAMED"
+scripts\package-windows.bat
 ```
 
-Observações:
+Instale o `.exe` gerado em `dist\` com dois cliques.
 
-- Com JavaFX modular, muitas vezes é preciso `--module-path` / runtime com `javafx.controls` e `javafx.fxml`.
-- Ícone: PNG no Linux; no Windows o ideal é `.ico` (pode converter a partir do PNG/SVG).
-- O banco SQLite continua em `data/loja.db` relativo ao diretório de execução.
+### O que o script faz
+
+1. `mvn package` → JAR + deps (sem JavaFX) em `target/jpackage-input/`
+2. `jlink` → runtime JDK+JavaFX em `target/runtime/`
+3. `jpackage` → instalador em `dist/`
 
 ## Estrutura
 
 ```
 src/main/java/br/com/mercadinho/
-  App.java / Main.java
-  model/ dao/ service/ controller/ util/
-src/main/resources/
-  fxml/  css/  icons/  schema.sql
+scripts/package-linux.sh
+scripts/package-windows.bat
+src/main/resources/fxml/ css/ icons/ schema.sql
 ```
