@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox spacing="20" styleClass="root-pane"
+      xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.mercadinho.controller.HomeController">
+    <padding>
+        <Insets top="28" right="32" bottom="28" left="32"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="BM PDV" styleClass="title"/>
+        <HBox HBox.hgrow="ALWAYS"/>
+        <Label fx:id="welcomeLabel" styleClass="subtitle"/>
+        <Button text="Sair" onAction="#onLogout" styleClass="icon-button">
+            <graphic>
+                <FontIcon iconLiteral="mdi2l-logout" iconSize="16"/>
+            </graphic>
+        </Button>
+    </HBox>
+
+    <Label text="Escolha uma área para continuar" styleClass="subtitle"/>
+
+    <Label fx:id="lowStockLabel" styleClass="warning" wrapText="true" managed="false" visible="false"/>
+
+    <HBox spacing="16">
+        <Button text="Venda" prefWidth="180" prefHeight="56"
+                styleClass="nav-button, primary-nav, icon-button" onAction="#onSale">
+            <graphic>
+                <FontIcon iconLiteral="mdi2c-cart" iconSize="22" iconColor="white"/>
+            </graphic>
+        </Button>
+        <Button text="Caixa" prefWidth="180" prefHeight="56"
+                styleClass="nav-button, icon-button" onAction="#onCash">
+            <graphic>
+                <FontIcon iconLiteral="mdi2c-cash-register" iconSize="22"/>
+            </graphic>
+        </Button>
+        <Button text="Produtos" prefWidth="180" prefHeight="56"
+                styleClass="nav-button, icon-button" onAction="#onProducts">
+            <graphic>
+                <FontIcon iconLiteral="mdi2p-package-variant" iconSize="22"/>
+            </graphic>
+        </Button>
+        <Button text="Clientes" prefWidth="180" prefHeight="56"
+                styleClass="nav-button, icon-button" onAction="#onCustomers">
+            <graphic>
+                <FontIcon iconLiteral="mdi2a-account" iconSize="22"/>
+            </graphic>
+        </Button>
+        <Button fx:id="usersButton" text="Usuários" prefWidth="180" prefHeight="56"
+                styleClass="nav-button, icon-button" onAction="#onUsers">
+            <graphic>
+                <FontIcon iconLiteral="mdi2a-account-group" iconSize="22"/>
+            </graphic>
+        </Button>
+    </HBox>
+</VBox>

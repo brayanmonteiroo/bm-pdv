@@ -1,0 +1,104 @@
+.root-pane {
+    -fx-background-color: #f4f6f8;
+    -fx-font-family: "Segoe UI", "Ubuntu", "Cantarell", sans-serif;
+    -fx-font-size: 13px;
+}
+
+.login-pane {
+    -fx-background-color: linear-gradient(to bottom, #eef3f7, #f7f9fb);
+}
+
+.title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.subtitle {
+    -fx-text-fill: #52606d;
+}
+
+.error {
+    -fx-text-fill: #b42318;
+}
+
+.info {
+    -fx-text-fill: #175cd3;
+}
+
+.warning {
+    -fx-text-fill: #b54708;
+    -fx-background-color: #fffaeb;
+    -fx-padding: 10 12 10 12;
+    -fx-background-radius: 6;
+    -fx-border-color: #fec84b;
+    -fx-border-radius: 6;
+}
+
+.icon-only {
+    -fx-background-radius: 6;
+    -fx-min-width: 36;
+    -fx-min-height: 34;
+    -fx-padding: 6 8 6 8;
+}
+
+.form-box {
+    -fx-background-color: #ffffff;
+    -fx-padding: 16;
+    -fx-background-radius: 8;
+    -fx-border-color: #d0d5dd;
+    -fx-border-radius: 8;
+}
+
+.nav-button {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.icon-button {
+    -fx-content-display: left;
+    -fx-graphic-text-gap: 8;
+}
+
+.brand-icon {
+    -fx-icon-color: #1570ef;
+}
+
+.primary-nav {
+    -fx-background-color: #1570ef;
+    -fx-text-fill: white;
+}
+
+.primary-nav .ikonli-font-icon {
+    -fx-icon-color: white;
+}
+
+.button.danger .ikonli-font-icon {
+    -fx-icon-color: white;
+}
+
+.total-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.button {
+    -fx-background-radius: 6;
+    -fx-padding: 8 14 8 14;
+}
+
+.button.danger {
+    -fx-background-color: #f04438;
+    -fx-text-fill: white;
+}
+
+.text-field, .password-field, .combo-box, .spinner {
+    -fx-pref-height: 34;
+}
+
+.table-view {
+    -fx-background-radius: 8;
+    -fx-border-color: #d0d5dd;
+    -fx-border-radius: 8;
+}

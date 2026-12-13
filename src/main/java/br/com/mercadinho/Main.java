@@ -1,0 +1,13 @@
+package br.com.mercadinho;
+
+import javafx.application.Application;
+
+public final class Main {
+
+    private Main() {
+    }
+
+    public static void main(String[] args) {
+        Application.launch(App.class, args);
+    }
+}
