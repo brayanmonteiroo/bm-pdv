@@ -1,6 +1,6 @@
 # BM PDV
 
-Sistema de **PDV** desktop em **JavaFX** + **SQLite** (BM = Brian Monteiro).
+Sistema de **PDV** desktop em **JavaFX** + **SQLite** (BM = Brayan Monteiro).
 
 ## Requisitos
 
