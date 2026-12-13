@@ -52,7 +52,7 @@ if errorlevel 1 exit /b 1
 if not exist "%DIST%" mkdir "%DIST%"
 
 echo ==^> Empacotando EXE ^(requer WiX Toolset^)...
-jpackage --type exe --name "BM PDV" --app-version %APP_VERSION% --description "BM PDV - sistema de ponto de venda" --vendor "Brian Monteiro" --runtime-image "%RUNTIME%" --input "%INPUT%" --main-jar "%MAIN_JAR%" --main-class %MAIN_CLASS% --icon "%ICON%" --dest "%DIST%" --java-options "--enable-native-access=ALL-UNNAMED" --win-menu --win-shortcut
+jpackage --type exe --name "BM PDV" --app-version %APP_VERSION% --description "sistema de ponto de venda" --vendor "Brian Monteiro" --runtime-image "%RUNTIME%" --input "%INPUT%" --main-jar "%MAIN_JAR%" --main-class %MAIN_CLASS% --icon "%ICON%" --dest "%DIST%" --java-options "--enable-native-access=ALL-UNNAMED" --win-menu --win-shortcut
 if errorlevel 1 (
   echo.
   echo Falha no jpackage. No Windows, instale o WiX Toolset:

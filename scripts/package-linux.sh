@@ -129,9 +129,10 @@ rm -f "$DIST"/*."$PACKAGE_TYPE" 2>/dev/null || true
 run_jpackage() {
   jpackage \
     --type "$PACKAGE_TYPE" \
-    --name "bm-pdv" \
+    --name "BM PDV" \
+    --linux-package-name "bm-pdv" \
     --app-version "$APP_VERSION" \
-    --description "BM PDV — sistema de ponto de venda" \
+    --description "Sistema de ponto de venda" \
     --vendor "Brian Monteiro" \
     --copyright "Brian Monteiro" \
     --runtime-image "$RUNTIME" \
@@ -159,9 +160,10 @@ if [[ "$USE_DOCKER_RPM" -eq 1 ]]; then
       dnf install -y rpm-build >/dev/null
       jpackage \
         --type rpm \
-        --name bm-pdv \
+        --name 'BM PDV' \
+        --linux-package-name bm-pdv \
         --app-version '$APP_VERSION' \
-        --description 'BM PDV — sistema de ponto de venda' \
+        --description 'sistema de ponto de venda' \
         --vendor 'Brian Monteiro' \
         --runtime-image /work/target/runtime \
         --input /work/target/jpackage-input \
