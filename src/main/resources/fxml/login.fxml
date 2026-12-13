@@ -5,6 +5,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
@@ -17,7 +19,11 @@
         <Insets top="32" right="40" bottom="32" left="40"/>
     </padding>
 
-    <FontIcon iconLiteral="mdi2s-store" iconSize="48" styleClass="brand-icon"/>
+    <ImageView fitWidth="88" fitHeight="88" preserveRatio="true" smooth="true">
+        <image>
+            <Image url="@../icons/bm-pdv-128.png"/>
+        </image>
+    </ImageView>
     <Label text="BM PDV" styleClass="title"/>
     <Label text="Entre com seu usuário e senha" styleClass="subtitle"/>
 

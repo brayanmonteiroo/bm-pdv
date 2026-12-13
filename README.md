@@ -26,6 +26,12 @@ Usuário inicial:
 
 Banco: `data/loja.db` (cria sozinho; migra `mercadinho.db` se existir).
 
+## Ícones / logo
+
+- SVG: `src/main/resources/icons/bm-pdv-logo.svg` e `bm-pdv-mark.svg`
+- PNG (janela/login): `bm-pdv-16.png` … `bm-pdv-256.png`
+- A janela usa esses PNGs via `AppIcons`; a tela de login mostra o logo.
+
 ## Funcionalidades
 
 - Login com mostrar/ocultar senha
@@ -42,9 +48,44 @@ Banco: `data/loja.db` (cria sozinho; migra `mercadinho.db` se existir).
 mvn test
 ```
 
-## Empacote futuro
+## Empacotar com `jpackage` (por sistema operacional)
 
-É possível gerar instalador/app com `jpackage` a partir de um JAR shaded; fica como próximo passo de distribuição.
+O código roda em Windows, macOS e Linux. O **instalador** precisa ser gerado **no SO de destino** (nativos do JavaFX/JRE).
+
+### Ideia geral
+
+1. Gerar um JAR com dependências (ou runtime com `jlink`)
+2. Rodar `jpackage` com ícone e nome do app
+3. Resultado típico:
+   - Linux → `.deb` / imagem com launcher
+   - Windows → `.exe` / `.msi` (build no Windows)
+   - macOS → `.dmg` / `.app` (build no macOS)
+
+### Exemplo (Linux, esboço)
+
+```bash
+# 1) Compilar
+mvn -DskipTests package
+
+# 2) (opcional) montar um runtime mínimo com jlink — ou usar o JDK completo
+# 3) Empacotar (ajuste caminhos do JAR/classpath JavaFX conforme seu setup)
+jpackage \
+  --name "BM PDV" \
+  --app-version 1.0.0 \
+  --input target \
+  --main-jar bm-pdv-1.0.0-SNAPSHOT.jar \
+  --main-class br.com.mercadinho.Main \
+  --icon src/main/resources/icons/bm-pdv-256.png \
+  --dest dist \
+  --type deb \
+  --java-options "--enable-native-access=ALL-UNNAMED"
+```
+
+Observações:
+
+- Com JavaFX modular, muitas vezes é preciso `--module-path` / runtime gerado com os módulos `javafx.controls` e `javafx.fxml`.
+- O ícone no Linux costuma ser PNG; no Windows, `.ico`; no macOS, `.icns` (converta a partir do SVG/PNG).
+- O banco SQLite continua sendo criado em `data/loja.db` relativo ao diretório de execução.
 
 ## Estrutura
 
@@ -53,5 +94,5 @@ src/main/java/br/com/mercadinho/
   App.java / Main.java
   model/ dao/ service/ controller/ util/
 src/main/resources/
-  fxml/  css/  schema.sql
+  fxml/  css/  icons/  schema.sql
 ```
