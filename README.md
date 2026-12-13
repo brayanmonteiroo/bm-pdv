@@ -50,25 +50,27 @@ mvn test
 
 ## Empacotar com `jpackage` (por sistema operacional)
 
-O código roda em Windows, macOS e Linux. O **instalador** precisa ser gerado **no SO de destino** (nativos do JavaFX/JRE).
+O código roda em Linux e Windows. O **instalador** precisa ser gerado **no SO de destino** (nativos do JavaFX/JRE).
+
+Alvos deste projeto:
+
+| Sistema | Pacote |
+|---------|--------|
+| Linux   | `.deb` e `.rpm` |
+| Windows | `.exe` |
+| macOS   | fora do escopo |
 
 ### Ideia geral
 
 1. Gerar um JAR com dependências (ou runtime com `jlink`)
 2. Rodar `jpackage` com ícone e nome do app
-3. Resultado típico:
-   - Linux → `.deb` / imagem com launcher
-   - Windows → `.exe` / `.msi` (build no Windows)
-   - macOS → `.dmg` / `.app` (build no macOS)
+3. Build no Linux para DEB/RPM; build no Windows para EXE
 
-### Exemplo (Linux, esboço)
+### Exemplo Linux — DEB
 
 ```bash
-# 1) Compilar
 mvn -DskipTests package
 
-# 2) (opcional) montar um runtime mínimo com jlink — ou usar o JDK completo
-# 3) Empacotar (ajuste caminhos do JAR/classpath JavaFX conforme seu setup)
 jpackage \
   --name "BM PDV" \
   --app-version 1.0.0 \
@@ -81,11 +83,34 @@ jpackage \
   --java-options "--enable-native-access=ALL-UNNAMED"
 ```
 
+### Exemplo Linux — RPM
+
+O mesmo comando, trocando `--type deb` por `--type rpm` (em distro que suporte gerar RPM, ex. Fedora).
+
+### Exemplo Windows — EXE
+
+No Windows, com JDK + Maven:
+
+```bat
+mvn -DskipTests package
+
+jpackage ^
+  --name "BM PDV" ^
+  --app-version 1.0.0 ^
+  --input target ^
+  --main-jar bm-pdv-1.0.0-SNAPSHOT.jar ^
+  --main-class br.com.mercadinho.Main ^
+  --icon src\main\resources\icons\bm-pdv-256.png ^
+  --dest dist ^
+  --type exe ^
+  --java-options "--enable-native-access=ALL-UNNAMED"
+```
+
 Observações:
 
-- Com JavaFX modular, muitas vezes é preciso `--module-path` / runtime gerado com os módulos `javafx.controls` e `javafx.fxml`.
-- O ícone no Linux costuma ser PNG; no Windows, `.ico`; no macOS, `.icns` (converta a partir do SVG/PNG).
-- O banco SQLite continua sendo criado em `data/loja.db` relativo ao diretório de execução.
+- Com JavaFX modular, muitas vezes é preciso `--module-path` / runtime com `javafx.controls` e `javafx.fxml`.
+- Ícone: PNG no Linux; no Windows o ideal é `.ico` (pode converter a partir do PNG/SVG).
+- O banco SQLite continua em `data/loja.db` relativo ao diretório de execução.
 
 ## Estrutura
 
