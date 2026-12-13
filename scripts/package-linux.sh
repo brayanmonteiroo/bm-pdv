@@ -164,7 +164,7 @@ if [[ "$USE_DOCKER_RPM" -eq 1 ]]; then
         --linux-package-name bm-pdv \
         --app-version '$APP_VERSION' \
         --description 'sistema de ponto de venda' \
-        --vendor 'Brian Monteiro' \
+        --vendor 'Brayan Monteiro' \
         --runtime-image /work/target/runtime \
         --input /work/target/jpackage-input \
         --main-jar '$MAIN_JAR' \
